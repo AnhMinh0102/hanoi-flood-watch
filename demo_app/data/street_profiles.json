@@ -1,0 +1,302 @@
+{
+  "flood_phan_bội_châu": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.02323108519347651
+  },
+  "flood_lý_thường_kiệt": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 21.5,
+    "p95": 0.0,
+    "corr_rain": 0.022838547451756886
+  },
+  "flood_phùng_hưng": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 22.2,
+    "p95": 0.0,
+    "corr_rain": 0.03911585079275508
+  },
+  "flood_bát_đàn": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.0015306722298703047
+  },
+  "flood_đường_thành": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.007247818902108564
+  },
+  "flood_nhà_hỏa": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 20.0,
+    "p95": 0.0,
+    "corr_rain": 0.010050012276374884
+  },
+  "flood_tạ_hiện": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.010388444566115575
+  },
+  "flood_lương_ngọc_quyến": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.010388444566115575
+  },
+  "flood_liên_trì": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 22.0,
+    "p95": 0.0,
+    "corr_rain": 0.03283590176698865
+  },
+  "flood_nguyễn_gia_thiều": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 22.0,
+    "p95": 0.0,
+    "corr_rain": 0.03283590176698865
+  },
+  "flood_tông_đản": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 16.5,
+    "p95": 0.0,
+    "corr_rain": 0.009572459899014145
+  },
+  "flood_nguyễn_khuyến": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.024906882053854076
+  },
+  "flood_thái_hà": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 21.0,
+    "p95": 0.0,
+    "corr_rain": 0.03028697734425788
+  },
+  "flood_tây_sơn": {
+    "max_cm": 15.0,
+    "mean_when_flooded": 9.0,
+    "p95": 0.0,
+    "corr_rain": -0.0005758532991850504
+  },
+  "flood_huỳnh_thúc_kháng": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 16.5,
+    "p95": 0.0,
+    "corr_rain": 0.010641868648102112
+  },
+  "flood_phạm_ngọc_thạch": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 19.0,
+    "p95": 0.0,
+    "corr_rain": 0.008444495654387646
+  },
+  "flood_lương_định_của": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": -0.0015910660644907033
+  },
+  "flood_cao_bá_quát": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 22.5,
+    "p95": 0.0,
+    "corr_rain": 0.023626302416968652
+  },
+  "flood_đội_cấn": {
+    "max_cm": 30.0,
+    "mean_when_flooded": 18.0,
+    "p95": 0.0,
+    "corr_rain": -0.0008465767032665553
+  },
+  "flood_liễu_giai": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 20.0,
+    "p95": 0.0,
+    "corr_rain": 0.006429645530994904
+  },
+  "flood_điện_biên_phủ": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.037615999680422084
+  },
+  "flood_nguyễn_tri_phương": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.042807572204874966
+  },
+  "flood_thụy_khuê": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 23.142857142857142,
+    "p95": 0.0,
+    "corr_rain": 0.024185433923279164
+  },
+  "flood_minh_khai": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.0015306722298703047
+  },
+  "flood_trương_định": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 21.0,
+    "p95": 0.0,
+    "corr_rain": 0.007802956096021533
+  },
+  "flood_hoa_bằng": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.026924045230636795
+  },
+  "flood_phan_văn_trường": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.010767367452624277
+  },
+  "flood_trần_bình": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 22.0,
+    "p95": 0.0,
+    "corr_rain": 0.009115977148593739
+  },
+  "flood_dương_đình_nghệ": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 21.0,
+    "p95": 0.0,
+    "corr_rain": 0.007802956096021533
+  },
+  "flood_phạm_hùng": {
+    "max_cm": 30.0,
+    "mean_when_flooded": 18.0,
+    "p95": 0.0,
+    "corr_rain": -0.0008465767032665553
+  },
+  "flood_hoàng_quốc_việt": {
+    "max_cm": 50.0,
+    "mean_when_flooded": 26.0,
+    "p95": 0.0,
+    "corr_rain": 0.020371742645294757
+  },
+  "flood_phạm_văn_đồng": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": -0.0005081724481646877
+  },
+  "flood_resco": {
+    "max_cm": 60.0,
+    "mean_when_flooded": 36.0,
+    "p95": 0.0,
+    "corr_rain": 0.002131380741629922
+  },
+  "flood_võ_chí_công": {
+    "max_cm": 50.0,
+    "mean_when_flooded": 26.0,
+    "p95": 0.0,
+    "corr_rain": 0.027965006287243525
+  },
+  "flood_phú_xá": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.037615999680422084
+  },
+  "flood_nguyễn_trãi": {
+    "max_cm": 50.0,
+    "mean_when_flooded": 21.903225806451612,
+    "p95": 0.0,
+    "corr_rain": 0.026429581878988865
+  },
+  "flood_nguyễn_xiển": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 22.8,
+    "p95": 0.0,
+    "corr_rain": 0.00771878424284484
+  },
+  "flood_quan_nhân": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 19.5,
+    "p95": 0.0,
+    "corr_rain": 0.024678616150126162
+  },
+  "flood_bùi_xương_trạch": {
+    "max_cm": 50.0,
+    "mean_when_flooded": 21.375,
+    "p95": 0.0,
+    "corr_rain": 0.030038079290440212
+  },
+  "flood_vương_thừa_vũ": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 22.0,
+    "p95": 0.0,
+    "corr_rain": 0.02230347613330896
+  },
+  "flood_lê_đức_thọ": {
+    "max_cm": 0.0,
+    "mean_when_flooded": 0.0,
+    "p95": 0.0,
+    "corr_rain": 0.5
+  },
+  "flood_đỗ_đức_dục": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.010767367452624277
+  },
+  "flood_tố_hữu": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.037615999680422084
+  },
+  "flood_đại_lộ_thăng_long": {
+    "max_cm": 80.0,
+    "mean_when_flooded": 25.90909090909091,
+    "p95": 0.0,
+    "corr_rain": 0.020431564551282578
+  },
+  "flood_quang_trung": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 21.75,
+    "p95": 0.0,
+    "corr_rain": 0.02574960920033537
+  },
+  "flood_yên_nghĩa": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 22.5,
+    "p95": 0.0,
+    "corr_rain": 0.028691563784471054
+  },
+  "flood_ba_la": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.042807572204874966
+  },
+  "flood_triều_khúc": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 21.0,
+    "p95": 0.0,
+    "corr_rain": 0.04335354425961626
+  },
+  "flood_ngọc_lâm": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.02419619142983625
+  },
+  "flood_cổ_linh": {
+    "max_cm": 40.0,
+    "mean_when_flooded": 24.0,
+    "p95": 0.0,
+    "corr_rain": 0.032686571659988665
+  }
+}

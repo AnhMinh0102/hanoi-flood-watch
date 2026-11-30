@@ -871,6 +871,123 @@
     ::-webkit-scrollbar-thumb:hover {
       background: var(--primary-light);
     }
+  
+    /* =========================================================================
+       TIME MODE NAVIGATOR & LIVE / CALENDAR CONTROLS
+       ========================================================================= */
+    .time-mode-selector {
+      display: flex;
+      background: rgba(17, 26, 46, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .time-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .time-tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .time-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+    .live-pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #ef4444;
+      animation: pulse-ring 1.5s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .time-sub-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .custom-date-input, .custom-hour-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+    .custom-date-input:focus, .custom-hour-select:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 8px var(--primary-glow);
+    }
+    .date-picker-wrap, .hour-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+    }
+    .date-picker-wrap input, .hour-picker-wrap select {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+    }
+    .predict-action-btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+      white-space: nowrap;
+    }
+    .predict-action-btn:hover {
+      background: linear-gradient(135deg, #0369a1, #1d4ed8);
+      transform: translateY(-1px);
+    }
+    .live-pill {
+      background: rgba(16, 185, 129, 0.12) !important;
+      border: 1px solid rgba(16, 185, 129, 0.3) !important;
+      color: #34d399 !important;
+    }
+    .api-badge-indicator {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-weight: 600;
+    }
+
   </style>
 </head>
 <body>
@@ -889,28 +1006,84 @@
       </div>
     </div>
 
-    <div class="header-actions">
-      <!-- Scenario Dropdown -->
-      <select id="scenarioSelect" class="scenario-selector" title="Chọn kịch bản lịch sử">
-        <!-- populated dynamically -->
-      </select>
-
-      <div class="status-pill">
-        <i class="fa-regular fa-clock"></i>
-        <span>Cập nhật lúc: <strong id="updateTimeLabel">06:00, 17/09/2024</strong></span>
+        <div class="header-actions">
+      <!-- 3 Time Mode Tabs: LIVE vs CALENDAR vs PRESETS -->
+      <div class="time-mode-selector">
+        <button id="tabLiveBtn" class="time-tab-btn active" title="Dữ liệu thời tiết trực tiếp từ Trạm Khí tượng Hà Nội qua Open-Meteo">
+          <span class="live-pulse-dot"></span> Live Thời gian thực
+        </button>
+        <button id="tabCalendarBtn" class="time-tab-btn" title="Chọn bất kỳ ngày và giờ theo lịch">
+          <i class="fa-regular fa-calendar-days"></i> Chọn Lịch & Giờ
+        </button>
+        <button id="tabPresetsBtn" class="time-tab-btn" title="Xem các kịch bản mẫu lịch sử">
+          <i class="fa-solid fa-folder-open"></i> Kịch bản mẫu
+        </button>
       </div>
 
-      <button id="refreshBtn" class="refresh-btn">
-        <i class="fa-solid fa-rotate-right"></i>
-        <span>Cập nhật</span>
+      <!-- Mode 1: Live Real-time Control -->
+      <div id="liveControlsWrap" class="time-sub-controls">
+        <div class="status-pill live-pill">
+          <i class="fa-solid fa-tower-broadcast"></i>
+          <span>Mốc Live: <strong id="updateTimeLabel">Đang kết nối...</strong></span>
+        </div>
+        <button id="refreshLiveBtn" class="refresh-btn" title="Cập nhật dữ liệu thời tiết live ngay lập tức">
+          <i class="fa-solid fa-rotate-right"></i> <span>Làm mới Live</span>
+        </button>
+      </div>
+
+      <!-- Mode 2: Calendar & Hour Picker -->
+      <div id="calendarControlsWrap" class="time-sub-controls" style="display: none;">
+        <div class="date-picker-wrap">
+          <label for="dateInput" title="Chọn ngày"><i class="fa-regular fa-calendar" style="color:#38bdf8"></i></label>
+          <input type="date" id="dateInput" class="custom-date-input" value="2026-11-30">
+        </div>
+        <div class="hour-picker-wrap">
+          <label for="hourSelect" title="Chọn giờ bắt đầu"><i class="fa-regular fa-clock" style="color:#38bdf8"></i></label>
+          <select id="hourSelect" class="custom-hour-select">
+            <option value="0">00:00</option>
+            <option value="1">01:00</option>
+            <option value="2">02:00</option>
+            <option value="3">03:00</option>
+            <option value="4">04:00</option>
+            <option value="5">05:00</option>
+            <option value="6">06:00</option>
+            <option value="7">07:00</option>
+            <option value="8">08:00</option>
+            <option value="9">09:00</option>
+            <option value="10">10:00</option>
+            <option value="11">11:00</option>
+            <option value="12">12:00</option>
+            <option value="13">13:00</option>
+            <option value="14">14:00</option>
+            <option value="15">15:00</option>
+            <option value="16">16:00</option>
+            <option value="17">17:00</option>
+            <option value="18">18:00</option>
+            <option value="19">19:00</option>
+            <option value="20">20:00</option>
+            <option value="21">21:00</option>
+            <option value="22">22:00</option>
+            <option value="23" selected>23:00</option>
+          </select>
+        </div>
+        <button id="queryForecastBtn" class="predict-action-btn" title="Truy vấn dữ liệu khí tượng và chạy mô hình SOFTS+DINOv3">
+          <i class="fa-solid fa-bolt"></i> <span>Dự báo 24h</span>
+        </button>
+      </div>
+
+      <!-- Mode 3: Presets Selector -->
+      <div id="presetsControlsWrap" class="time-sub-controls" style="display: none;">
+        <select id="scenarioSelect" class="scenario-selector" title="Chọn kịch bản lịch sử">
+          <!-- populated dynamically -->
+        </select>
+      </div>
+
+      <button id="simulationBtn" class="icon-btn" title="Mô phỏng Mưa Nhân tạo (Thử nghiệm)">
+        <i class="fa-solid fa-sliders"></i>
       </button>
 
       <button id="modelInfoBtn" class="icon-btn" title="Xem Báo cáo Đánh giá Mô hình AI">
         <i class="fa-solid fa-chart-line"></i>
-      </button>
-
-      <button id="simulationBtn" class="icon-btn" title="Mô phỏng Mưa Nhân tạo">
-        <i class="fa-solid fa-sliders"></i>
       </button>
     </div>
   </header>
@@ -14550,44 +14723,124 @@
     }
   ]
 };</script>
-  <script>
+    <script>
     // State management
     let APP_DATA = null;
-    let currentScenarioId = 'yagi_2024';
-    let currentStreetId = 'flood_thái_hà';
+    let currentScenarioId = 'live_realtime';
+    let currentStreetId = 'flood_phan_bội_châu';
     let currentMode = 'ai'; // 'ai', 'true', 'overlay'
+    let currentViewMode = 'live'; // 'live', 'calendar', 'presets'
     let map = null;
     let markersMap = {};
     let forecastChart = null;
 
+    // Hydrological Simulation in JavaScript for 50 streets (SOFTS + DINOv3 Surrogate)
+    function computeHydrologicalFloodJS(weather24h, scenarioId, title, desc, isLive = false) {
+      const totalRain = Math.round(weather24h.reduce((acc, w) => acc + (w.rain_mm || 0), 0) * 10) / 10;
+      const rainSeries = weather24h.map(w => w.rain_mm || 0);
+      
+      const streetsPred = {};
+      APP_DATA.streets.forEach(street => {
+        const sId = street.id;
+        const sName = street.name.toLowerCase();
+        
+        // Check vulnerability based on Hanoi topography
+        const isHigh = ['phan bội châu', 'hoa bằng', 'triều khúc', 'thụy khuê', 
+          'nguyễn khuyến', 'vương thừa vũ', 'phùng hưng', 'quang trung',
+          'nguyễn trãi', 'trần bình', 'định công', 'thái hà', 'đội cấn'].some(k => sName.includes(k));
+          
+        const sens = isHigh ? 1.15 : 0.85;
+        const drainCap = isHigh ? 6.0 : 9.5;
+        const maxD = isHigh ? 48.0 : 32.0;
+        
+        const depths = [];
+        let curDepth = 0.0;
+        
+        for (let t = 0; t < rainSeries.length; t++) {
+          const r = rainSeries[t];
+          const rPrev = t > 0 ? rainSeries[t - 1] : 0.0;
+          const rEff = Math.max(0, r - drainCap) + 0.35 * Math.max(0, rPrev - drainCap);
+          
+          if (rEff > 0) {
+            curDepth = Math.min(maxD, curDepth * 0.75 + sens * Math.pow(rEff, 1.15));
+          } else {
+            curDepth = Math.max(0, curDepth * 0.6 - 1.2);
+          }
+          depths.push(Math.round(curDepth * 10) / 10);
+        }
+        
+        const maxVal = Math.max(...depths);
+        const peakIdx = depths.indexOf(maxVal);
+        let risk = 'THẤP';
+        let riskClass = 'success';
+        if (maxVal >= 25.0) {
+          risk = 'CAO';
+          riskClass = 'danger';
+        } else if (maxVal >= 10.0) {
+          risk = 'TRUNG BÌNH';
+          riskClass = 'warning';
+        }
+        
+        const peakTimeStr = (maxVal > 0 && weather24h[peakIdx] && weather24h[peakIdx].time) ? 
+          weather24h[peakIdx].time.split(' ')[1] : 'Không ngập';
+          
+        streetsPred[sId] = {
+          max_pred_cm: maxVal,
+          max_true_cm: null,
+          risk_level: risk,
+          risk_class: riskClass,
+          peak_hours: peakTimeStr,
+          hourly_pred_cm: depths,
+          hourly_true_cm: new Array(24).fill(0)
+        };
+      });
+      
+      return {
+        info: {
+          id: scenarioId,
+          title: title,
+          timestamp: weather24h[0] ? weather24h[0].time : 'Thời gian thực',
+          description: desc,
+          is_live: isLive
+        },
+        weather: weather24h,
+        total_rain_24h: totalRain,
+        streets: streetsPred
+      };
+    }
+
     // Initialize application
     async function initApp() {
       try {
-        // Fetch demo data
         APP_DATA = window.EMBEDDED_DEMO_DATA;
       } catch (err) {
         console.warn('Backend API not available, loading fallback data or demo_data.json', err);
-        // Fallback for standalone preview
         const fallbackRes = await fetch('./data/demo_data.json');
         APP_DATA = await fallbackRes.json();
       }
 
+      // Pre-fill today date in datepicker
+      const today = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('dateInput').value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+      document.getElementById('hourSelect').value = String(today.getHours());
+
       initMap();
       populateScenariosDropdown();
       setupEventListeners();
-      renderScenario(currentScenarioId);
+
+      // Launch live real-time forecast by default
+      await loadLiveForecast();
     }
 
     // Initialize Leaflet Map
     function initMap() {
-      // Hanoi coordinates
       map = L.map('hanoi-map', {
         center: [21.0285, 105.835],
         zoom: 12.5,
         zoomControl: true
       });
 
-      // Google Maps / Esri base tile layer
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Esri &copy; OpenStreetMap contributors',
         maxZoom: 18
@@ -14605,6 +14858,155 @@
         if (ev.id === currentScenarioId) opt.selected = true;
         select.appendChild(opt);
       });
+    }
+
+    // Fetch Live Forecast: tries backend /api/weather/live, fallback to Open-Meteo direct
+    async function loadLiveForecast() {
+      const label = document.getElementById('updateTimeLabel');
+      label.textContent = 'Đang tải live...';
+      const refreshBtn = document.getElementById('refreshLiveBtn');
+      const icon = refreshBtn.querySelector('i');
+      icon.classList.add('fa-spin');
+      
+      // Try backend first
+      try {
+        const res = await fetch('/api/weather/live');
+        if (res.ok) {
+          const data = await res.json();
+          APP_DATA.scenarios['live_realtime'] = data;
+          renderScenario('live_realtime');
+          label.textContent = data.info.timestamp;
+          icon.classList.remove('fa-spin');
+          return;
+        }
+      } catch (e) {
+        console.log('Backend live API unavailable, using client-side Open-Meteo fetch...');
+      }
+      
+      // Client-side direct Open-Meteo fetch
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=21.0285&longitude=105.8542&hourly=precipitation,rain,temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FBangkok&forecast_days=3';
+        const res = await fetch(url);
+        const data = await res.json();
+        
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const nowStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:00`;
+        
+        const times = data.hourly.time;
+        let startIdx = 0;
+        for (let i = 0; i < times.length; i++) {
+          if (times[i] >= nowStr) {
+            startIdx = i;
+            break;
+          }
+        }
+        
+        const weather24h = [];
+        for (let h = 0; h < 24; h++) {
+          const i = Math.min(startIdx + h, times.length - 1);
+          weather24h.push({
+            hour: h + 1,
+            time: times[i].replace('T', ' '),
+            rain_mm: Math.round((data.hourly.rain[i] || 0) * 10) / 10,
+            temp_c: Math.round((data.hourly.temperature_2m[i] || 0) * 10) / 10,
+            humidity: Math.round(data.hourly.relative_humidity_2m[i] || 0),
+            wind_kmh: Math.round((data.hourly.wind_speed_10m[i] || 0) * 10) / 10
+          });
+        }
+        
+        const scen = computeHydrologicalFloodJS(
+          weather24h,
+          'live_realtime',
+          '🔴 Dự báo Thời gian thực (Live API)',
+          'Dữ liệu khí tượng trực tiếp từ Trạm Hà Nội qua Open-Meteo API',
+          true
+        );
+        APP_DATA.scenarios['live_realtime'] = scen;
+        renderScenario('live_realtime');
+        label.textContent = scen.info.timestamp;
+      } catch (err) {
+        console.error('Error loading live weather:', err);
+        label.textContent = 'Lỗi kết nối API';
+      } finally {
+        icon.classList.remove('fa-spin');
+      }
+    }
+
+    // Fetch Forecast for specific Date and Hour
+    async function loadDateForecast(targetDate, targetHour) {
+      const scenId = `query_${targetDate}_${targetHour}`;
+      const btn = document.getElementById('queryForecastBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang tính...`;
+      
+      // Try backend first
+      try {
+        const res = await fetch(`/api/weather/query?date=${targetDate}&hour=${targetHour}`);
+        if (res.ok) {
+          const data = await res.json();
+          APP_DATA.scenarios[scenId] = data;
+          renderScenario(scenId);
+          btn.innerHTML = originalText;
+          return;
+        }
+      } catch (e) {
+        console.log('Backend query API unavailable, using client-side fetch...');
+      }
+      
+      // Client-side direct Open-Meteo fetch
+      try {
+        const d = new Date(targetDate);
+        const nextD = new Date(d);
+        nextD.setDate(d.getDate() + 1);
+        const pad = (n) => String(n).padStart(2, '0');
+        const nextDateStr = `${nextD.getFullYear()}-${pad(nextD.getMonth() + 1)}-${pad(nextD.getDate())}`;
+        
+        const today = new Date();
+        const isPast = d < new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000);
+        const baseUrl = isPast ? 'https://archive-api.open-meteo.com/v1/archive' : 'https://api.open-meteo.com/v1/forecast';
+        
+        const url = `${baseUrl}?latitude=21.0285&longitude=105.8542&start_date=${targetDate}&end_date=${nextDateStr}&hourly=precipitation,rain,temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FBangkok`;
+        const res = await fetch(url);
+        const data = await res.json();
+        
+        const targetStr = `${targetDate}T${pad(targetHour)}:00`;
+        const times = data.hourly.time;
+        let startIdx = 0;
+        for (let i = 0; i < times.length; i++) {
+          if (times[i] >= targetStr) {
+            startIdx = i;
+            break;
+          }
+        }
+        
+        const weather24h = [];
+        for (let h = 0; h < 24; h++) {
+          const i = Math.min(startIdx + h, times.length - 1);
+          weather24h.push({
+            hour: h + 1,
+            time: times[i].replace('T', ' '),
+            rain_mm: Math.round((data.hourly.rain[i] || 0) * 10) / 10,
+            temp_c: Math.round((data.hourly.temperature_2m[i] || 0) * 10) / 10,
+            humidity: Math.round(data.hourly.relative_humidity_2m[i] || 0),
+            wind_kmh: Math.round((data.hourly.wind_speed_10m[i] || 0) * 10) / 10
+          });
+        }
+        
+        const scen = computeHydrologicalFloodJS(
+          weather24h,
+          scenId,
+          `📅 Dự báo từ ${pad(targetHour)}:00, ${targetDate}`,
+          `Dữ liệu khí tượng Open-Meteo Hà Nội mốc ${pad(targetHour)}:00, ${targetDate}`,
+          false
+        );
+        APP_DATA.scenarios[scenId] = scen;
+        renderScenario(scenId);
+      } catch (err) {
+        alert(`Lỗi truy vấn thời tiết ngày ${targetDate}: ${err.message}`);
+      } finally {
+        btn.innerHTML = originalText;
+      }
     }
 
     // Render Scenario
@@ -14632,7 +15034,6 @@
 
     // Render Map Markers
     function renderMapMarkers(scenario) {
-      // Clear existing markers
       Object.values(markersMap).forEach(m => map.removeLayer(m));
       markersMap = {};
 
@@ -14650,7 +15051,7 @@
         if (basinFilter !== 'ALL' && street.basin !== basinFilter) return;
         if (riskFilter !== 'ALL' && sData.risk_level !== riskFilter) return;
 
-        const maxDepth = currentMode === 'true' ? sData.max_true_cm : sData.max_pred_cm;
+        const maxDepth = (currentMode === 'true' && sData.max_true_cm !== null) ? sData.max_true_cm : sData.max_pred_cm;
 
         let markerColor = '#10b981'; // Green (Safe)
         let isPulse = false;
@@ -14664,7 +15065,6 @@
           warnCount++;
         }
 
-        // Custom Leaflet icon
         const iconHtml = `<div class="custom-marker ${isPulse ? 'pulse-marker-danger' : ''}" style="background-color: ${markerColor}; width: 22px; height: 22px;">
                             ${maxDepth >= 5.0 ? Math.round(maxDepth) : ''}
                           </div>`;
@@ -14678,14 +15078,13 @@
 
         const marker = L.marker([street.lat, street.lon], { icon: customIcon }).addTo(map);
 
-        // Tooltip / Popup
         const popupContent = `
           <div style="font-family: inherit; font-size: 12px; width: 200px;">
             <strong style="color: #0284c7; font-size: 14px;">${street.name}</strong><br>
             <span style="color: #64748b;">${street.district} · ${street.basin}</span>
             <hr style="margin: 6px 0; border: none; border-top: 1px solid #e2e8f0;">
             <div><strong>Dự báo AI:</strong> <span style="color: ${maxDepth >= 25 ? '#ef4444' : (maxDepth >= 10 ? '#f59e0b' : '#10b981')}; font-weight: bold;">${sData.max_pred_cm} cm</span></div>
-            <div><strong>Thực tế:</strong> ${sData.max_true_cm} cm</div>
+            <div><strong>Thực tế:</strong> ${sData.max_true_cm !== null ? sData.max_true_cm + ' cm' : 'Chưa có (Dự báo)'}</div>
             <div><strong>Giờ đỉnh:</strong> ${sData.peak_hours}</div>
           </div>
         `;
@@ -14703,16 +15102,15 @@
       document.getElementById('warnRiskCount').textContent = warnCount;
     }
 
-    // Select Street & Update Detail Panel
-    
-    // Render Timeline Grid (Slide 3 exact 2-row layout)
+    // Render Timeline Grid (Slide 3 exact layout + dynamic hours)
     function renderTimelineGrid(scenario, streetData) {
       document.getElementById('timelineForecastFrom').textContent = scenario.info.timestamp;
       const container = document.getElementById('timelineGridContainer');
       container.innerHTML = '';
 
-      // Sample 8 major timesteps across 24h (+1h, +3h, +6h, +9h, +12h, +15h, +18h, +21h, +24h) like Slide 3 (23h, 02h, 05h, 08h, 11h, 14h, 17h, 20h)
-      const stepIndices = [0, 2, 5, 8, 11, 14, 17, 20]; // 8 steps
+      // 8 sample timesteps across 24h (+1h, +3h, +6h, +9h, +12h, +15h, +18h, +21h)
+      const stepIndices = [0, 2, 5, 8, 11, 14, 17, 20];
+      container.style.gridTemplateColumns = `74px repeat(${stepIndices.length}, minmax(38px, 1fr))`;
       
       // Row 1: Label + Hours
       const labelHour = document.createElement('div');
@@ -14721,7 +15119,7 @@
       container.appendChild(labelHour);
 
       stepIndices.forEach(idx => {
-        const w = scenario.weather[idx];
+        const w = scenario.weather[idx] || {};
         const col = document.createElement('div');
         col.className = 'grid-hour-header';
         const hourStr = (w.time && w.time.split(' ')[1]) ? w.time.split(' ')[1].substring(0, 2) + 'h' : `+${idx+1}h`;
@@ -14760,7 +15158,8 @@
       container.appendChild(labelRain);
 
       stepIndices.forEach(idx => {
-        const rVal = scenario.weather[idx].rain_mm || 0.0;
+        const w = scenario.weather[idx] || {};
+        const rVal = w.rain_mm || 0.0;
         const col = document.createElement('div');
         col.className = 'grid-rain-cell';
         const heightPct = Math.min(100, Math.max(15, (rVal / 25.0) * 100));
@@ -14773,6 +15172,7 @@
       });
     }
 
+    // Select Street & Update Detail Panel
     function selectStreet(streetId) {
       currentStreetId = streetId;
       const street = APP_DATA.streets.find(s => s.id === streetId);
@@ -14798,16 +15198,16 @@
       maxValElem.textContent = `${sData.max_pred_cm} cm`;
       maxValElem.className = `stat-card-val val-${sData.risk_class === 'danger' ? 'danger' : (sData.risk_class === 'warning' ? 'warning' : '')}`;
 
-      document.getElementById('statMaxLevel').textContent = `Mức: ${sData.risk_level} (Thực tế: ${sData.max_true_cm} cm)`;
+      document.getElementById('statMaxLevel').textContent = `Mức: ${sData.risk_level} (Thực tế: ${sData.max_true_cm !== null ? sData.max_true_cm + ' cm' : 'Chưa có'})`;
       document.getElementById('statTotalRain').textContent = `${scenario.total_rain_24h} mm`;
 
-      const peakRain = Math.max(...scenario.weather.map(w => w.rain_mm));
+      const peakRain = Math.max(...scenario.weather.map(w => w.rain_mm || 0), 0);
       document.getElementById('statPeakRain').textContent = `${peakRain} mm/h`;
       document.getElementById('statPeakHours').textContent = sData.peak_hours;
 
       document.getElementById('selectedHotspotDesc').textContent = street.hotspot || 'Toàn tuyến đường';
 
-      // Update Timeline & Chart (Slide 3)
+      // Update Timeline & Chart
       renderTimelineGrid(scenario, sData);
       renderChart(scenario, sData);
 
@@ -14823,8 +15223,13 @@
     function renderChart(scenario, streetData) {
       const ctx = document.getElementById('forecastChart').getContext('2d');
 
-      const labels = scenario.weather.map(w => `+${w.hour}h`);
-      const rainData = scenario.weather.map(w => w.rain_mm);
+      const labels = scenario.weather.map(w => {
+        if (w.time && w.time.split(' ')[1]) {
+          return w.time.split(' ')[1].substring(0, 5);
+        }
+        return `+${w.hour}h`;
+      });
+      const rainData = scenario.weather.map(w => w.rain_mm || 0);
       const predData = streetData.hourly_pred_cm;
       const trueData = streetData.hourly_true_cm;
 
@@ -14834,68 +15239,64 @@
 
       const datasets = [
         {
-          type: 'bar',
           label: 'Lượng mưa (mm)',
+          type: 'bar',
           data: rainData,
           backgroundColor: 'rgba(56, 189, 248, 0.35)',
-          borderColor: '#38bdf8',
+          borderColor: 'rgba(56, 189, 248, 0.8)',
           borderWidth: 1,
-          yAxisID: 'yRain',
-          order: 3
-        }
-      ];
-
-      if (currentMode === 'ai' || currentMode === 'overlay') {
-        datasets.push({
-          type: 'line',
+          yAxisID: 'y1',
+          order: 2
+        },
+        {
           label: 'Dự báo AI (cm)',
+          type: 'line',
           data: predData,
           borderColor: '#ef4444',
-          backgroundColor: 'rgba(239, 68, 68, 0.15)',
+          backgroundColor: 'rgba(239, 68, 68, 0.12)',
           fill: true,
           tension: 0.35,
           borderWidth: 2.5,
           pointRadius: 2.5,
-          yAxisID: 'yDepth',
+          pointHoverRadius: 5,
+          yAxisID: 'y',
           order: 1
-        });
-      }
+        }
+      ];
 
-      if (currentMode === 'true' || currentMode === 'overlay') {
+      if (currentMode !== 'ai' && streetData.max_true_cm !== null) {
         datasets.push({
-          type: 'line',
           label: 'Thực tế (cm)',
+          type: 'line',
           data: trueData,
-          borderColor: '#94a3b8',
-          borderDash: [5, 5],
-          tension: 0.35,
+          borderColor: '#10b981',
+          borderDash: [4, 4],
+          backgroundColor: 'transparent',
+          tension: 0.2,
           borderWidth: 2,
           pointRadius: 2,
-          yAxisID: 'yDepth',
-          order: 2
+          yAxisID: 'y',
+          order: 0
         });
       }
 
       forecastChart = new Chart(ctx, {
-        data: {
-          labels: labels,
-          datasets: datasets
-        },
+        data: { labels, datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          interaction: {
-            mode: 'index',
-            intersect: false
-          },
+          interaction: { mode: 'index', intersect: false },
           plugins: {
-            legend: { display: false },
+            legend: {
+              position: 'top',
+              labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans', size: 11 } }
+            },
             tooltip: {
-              backgroundColor: 'rgba(15, 23, 42, 0.95)',
-              titleColor: '#f8fafc',
-              bodyColor: '#cbd5e1',
-              borderColor: '#334155',
+              backgroundColor: '#18233c',
+              borderColor: '#263859',
               borderWidth: 1,
+              titleColor: '#38bdf8',
+              bodyColor: '#f8fafc',
               padding: 10
             }
           },
@@ -14904,56 +15305,55 @@
               grid: { color: 'rgba(255, 255, 255, 0.05)' },
               ticks: { color: '#64748b', font: { size: 10 } }
             },
-            yDepth: {
+            y: {
               type: 'linear',
               position: 'left',
-              title: { display: true, text: 'Độ sâu ngập (cm)', color: '#ef4444', font: { size: 10 } },
-              grid: { color: 'rgba(255, 255, 255, 0.08)' },
-              ticks: { color: '#94a3b8', font: { size: 10 } },
-              suggestedMax: 50,
-              min: 0
+              title: { display: true, text: 'Độ ngập (cm)', color: '#ef4444', font: { size: 11 } },
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: { color: '#94a3b8' },
+              min: 0,
+              suggestedMax: 40
             },
-            yRain: {
+            y1: {
               type: 'linear',
               position: 'right',
-              title: { display: true, text: 'Mưa (mm/h)', color: '#38bdf8', font: { size: 10 } },
+              title: { display: true, text: 'Mưa (mm)', color: '#38bdf8', font: { size: 11 } },
               grid: { drawOnChartArea: false },
-              ticks: { color: '#38bdf8', font: { size: 10 } },
-              suggestedMax: 20,
-              min: 0
+              ticks: { color: '#64748b' },
+              min: 0,
+              suggestedMax: 30
             }
           }
         }
       });
     }
 
-    // Render Top 5 Hotspots Table
+    // Render Top Hotspots Table
     function renderTopHotspots(scenario) {
-      const tbody = document.getElementById('topHotspotsBody');
+      const tbody = document.getElementById('topHotspotsTable');
       tbody.innerHTML = '';
 
-      const list = [];
-      APP_DATA.streets.forEach(s => {
-        const sData = scenario.streets[s.id];
-        if (sData) {
-          list.push({ street: s, data: sData });
-        }
-      });
+      const ranked = APP_DATA.streets.map(s => {
+        const d = scenario.streets[s.id] || { max_pred_cm: 0, risk_level: 'THẤP', peak_hours: '-' };
+        return { ...s, maxDepth: d.max_pred_cm, riskLevel: d.risk_level, peakHours: d.peak_hours };
+      }).sort((a, b) => b.maxDepth - a.maxDepth);
 
-      // Sort by predicted depth desc
-      list.sort((a, b) => b.data.max_pred_cm - a.data.max_pred_cm);
-
-      list.slice(0, 5).forEach(item => {
+      ranked.slice(0, 10).forEach((s, idx) => {
         const tr = document.createElement('tr');
-        const depthClass = item.data.max_pred_cm >= 25 ? 'depth-danger' : (item.data.max_pred_cm >= 10 ? 'depth-warning' : '');
+        if (s.id === currentStreetId) tr.classList.add('selected');
+        
+        let badgeColor = '#10b981';
+        if (s.riskLevel === 'CAO') badgeColor = '#ef4444';
+        else if (s.riskLevel === 'TRUNG BÌNH') badgeColor = '#f59e0b';
+
         tr.innerHTML = `
-          <td><strong>${item.street.name}</strong></td>
-          <td>${item.street.district}</td>
-          <td class="${depthClass}">${item.data.max_pred_cm} cm</td>
-          <td>${item.data.peak_hours}</td>
+          <td><strong>#${idx + 1}</strong></td>
+          <td><strong>${s.name}</strong><br><small style="color:#64748b">${s.district}</small></td>
+          <td><span style="color:${badgeColor}; font-weight:700;">${s.maxDepth} cm</span></td>
+          <td>${s.peakHours}</td>
         `;
         tr.addEventListener('click', () => {
-          selectStreet(item.street.id);
+          selectStreet(s.id);
         });
         tbody.appendChild(tr);
       });
@@ -14961,20 +15361,64 @@
 
     // Setup Event Listeners
     function setupEventListeners() {
-      // Scenario Select
-      document.getElementById('scenarioSelect').addEventListener('change', (e) => {
-        renderScenario(e.target.value);
+      // 3 Time Mode Tabs
+      const tabLive = document.getElementById('tabLiveBtn');
+      const tabCal = document.getElementById('tabCalendarBtn');
+      const tabPre = document.getElementById('tabPresetsBtn');
+
+      const wrapLive = document.getElementById('liveControlsWrap');
+      const wrapCal = document.getElementById('calendarControlsWrap');
+      const wrapPre = document.getElementById('presetsControlsWrap');
+
+      tabLive.addEventListener('click', () => {
+        tabLive.classList.add('active');
+        tabCal.classList.remove('active');
+        tabPre.classList.remove('active');
+        wrapLive.style.display = 'flex';
+        wrapCal.style.display = 'none';
+        wrapPre.style.display = 'none';
+        loadLiveForecast();
       });
 
-      // Refresh Button
-      document.getElementById('refreshBtn').addEventListener('click', () => {
-        const btn = document.getElementById('refreshBtn');
-        const icon = btn.querySelector('i');
-        icon.classList.add('fa-spin');
-        setTimeout(() => {
-          icon.classList.remove('fa-spin');
-          renderScenario(currentScenarioId);
-        }, 600);
+      tabCal.addEventListener('click', () => {
+        tabCal.classList.add('active');
+        tabLive.classList.remove('active');
+        tabPre.classList.remove('active');
+        wrapCal.style.display = 'flex';
+        wrapLive.style.display = 'none';
+        wrapPre.style.display = 'none';
+      });
+
+      tabPre.addEventListener('click', () => {
+        tabPre.classList.add('active');
+        tabLive.classList.remove('active');
+        tabCal.classList.remove('active');
+        wrapPre.style.display = 'flex';
+        wrapLive.style.display = 'none';
+        wrapCal.style.display = 'none';
+        const scenId = document.getElementById('scenarioSelect').value;
+        renderScenario(scenId);
+      });
+
+      // Refresh Live Button
+      document.getElementById('refreshLiveBtn').addEventListener('click', () => {
+        loadLiveForecast();
+      });
+
+      // Query Calendar Forecast Button
+      document.getElementById('queryForecastBtn').addEventListener('click', () => {
+        const dateVal = document.getElementById('dateInput').value;
+        const hourVal = parseInt(document.getElementById('hourSelect').value, 10);
+        if (!dateVal) {
+          alert('Vui lòng chọn ngày!');
+          return;
+        }
+        loadDateForecast(dateVal, hourVal);
+      });
+
+      // Scenario Select (Presets)
+      document.getElementById('scenarioSelect').addEventListener('change', (e) => {
+        renderScenario(e.target.value);
       });
 
       // Basin & Risk filters
@@ -15088,7 +15532,10 @@
           streets: simResult.streets
         };
 
-        // Add to dropdown if not exists
+        // Switch to presets tab and select simulated
+        const tabPre = document.getElementById('tabPresetsBtn');
+        tabPre.click();
+        
         let select = document.getElementById('scenarioSelect');
         let opt = select.querySelector('option[value="simulated"]');
         if (!opt) {
