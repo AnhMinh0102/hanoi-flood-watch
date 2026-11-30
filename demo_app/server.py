@@ -60,7 +60,6 @@ with open(DATA_PATH, 'r', encoding='utf-8') as f:
 
 # Optional PyTorch Model Loader for Live Inference
 MODEL = None
-DEVICE = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 
 def load_ai_model():
     global MODEL
