@@ -1,0 +1,12 @@
+[project]
+name = "hanoi-flood-watch"
+version = "1.0.0"
+description = "Hanoi Urban Flood Forecasting Platform using SOFTS & DINOv3"
+dependencies = [
+    "fastapi>=0.100.0",
+    "pydantic>=2.0.0",
+    "uvicorn>=0.20.0"
+]
+
+[tool.vercel]
+entrypoint = "demo_app.server:app"

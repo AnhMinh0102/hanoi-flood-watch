@@ -1,7 +1,26 @@
-__pycache__/
-*.py[cod]
-.env
-.venv/
+# Datasets & large files
+*.csv
+*.xlsx
+*.pptx
+*.pdf
+*.ipynb
+*.png
+*.zip
 
+# PyTorch checkpoints & weights
 Train/checkpoints/
 Train/results/
+checkpoints/
+results/
+*.pth
+*.npy
+
+# Python cache & env
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+.venv/
+.idea/
+.vscode/

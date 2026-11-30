@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hanoi Flood Watch — Dự báo nguy cơ ngập Hà Nội (SOFTS + DINOv3)</title>
-
+  
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
+  
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
@@ -561,7 +561,7 @@
     .t-warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
     .t-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
 
-
+    
     /* =========================================================================
        TIMELINE MATRIX (Slide 3 Design)
        ========================================================================= */
@@ -1021,7 +1021,7 @@
       <div class="hotspot-info">
         <div class="hotspot-label"><i class="fa-solid fa-water-ladder"></i> Điểm trũng nhất ghi nhận ngập:</div>
         <div class="hotspot-desc" id="selectedHotspotDesc">Chân cầu vượt Chùa Bộc - Tây Sơn / Trước cổng Công ty Môi trường</div>
-
+        
         <div class="threshold-bars">
           <div class="t-bar t-safe">An toàn: &lt;10cm</div>
           <div class="t-bar t-warn">Cảnh báo: 25cm</div>
@@ -1081,8 +1081,8 @@
       </div>
       <div class="modal-body">
         <p style="margin-bottom: 14px;">
-          Mô hình kết hợp kiến trúc <strong>STAR Encoder (SOFTS)</strong> giúp tích hợp đặc trưng đa chuỗi tuyến tính và
-          <strong>DINOv3 ViT Decoder</strong> (Meta AI) với cơ chế Rotary Position Embedding (RoPE) 2D cùng 4 learnable register tokens,
+          Mô hình kết hợp kiến trúc <strong>STAR Encoder (SOFTS)</strong> giúp tích hợp đặc trưng đa chuỗi tuyến tính và 
+          <strong>DINOv3 ViT Decoder</strong> (Meta AI) với cơ chế Rotary Position Embedding (RoPE) 2D cùng 4 learnable register tokens, 
           được huấn luyện tối ưu với hàm mất mát <strong>Weighted Flood Loss</strong>.
         </p>
 
@@ -1291,7 +1291,7 @@
         const iconHtml = `<div class="custom-marker ${isPulse ? 'pulse-marker-danger' : ''}" style="background-color: ${markerColor}; width: 22px; height: 22px;">
                             ${maxDepth >= 5.0 ? Math.round(maxDepth) : ''}
                           </div>`;
-
+        
         const customIcon = L.divIcon({
           html: iconHtml,
           className: '',
@@ -1327,7 +1327,7 @@
     }
 
     // Select Street & Update Detail Panel
-
+    
     // Render Timeline Grid (Slide 3 exact 2-row layout)
     function renderTimelineGrid(scenario, streetData) {
       document.getElementById('timelineForecastFrom').textContent = scenario.info.timestamp;
@@ -1336,7 +1336,7 @@
 
       // Sample 8 major timesteps across 24h (+1h, +3h, +6h, +9h, +12h, +15h, +18h, +21h, +24h) like Slide 3 (23h, 02h, 05h, 08h, 11h, 14h, 17h, 20h)
       const stepIndices = [0, 2, 5, 8, 11, 14, 17, 20]; // 8 steps
-
+      
       // Row 1: Label + Hours
       const labelHour = document.createElement('div');
       labelHour.className = 'grid-row-label';
@@ -1624,8 +1624,8 @@
           return;
         }
 
-        const matches = APP_DATA.streets.filter(s =>
-          s.name.toLowerCase().includes(q) ||
+        const matches = APP_DATA.streets.filter(s => 
+          s.name.toLowerCase().includes(q) || 
           s.district.toLowerCase().includes(q) ||
           s.basin.toLowerCase().includes(q)
         );

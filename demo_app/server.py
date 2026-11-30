@@ -1,18 +1,30 @@
 import os
 import sys
 import json
-import numpy as np
-import torch
+
+# Safe optional imports for cloud serverless (Vercel has 250MB limit, no torch needed in prod)
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
+try:
+    import torch
+    DEVICE = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
+except (ImportError, Exception):
+    torch = None
+    DEVICE = None
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
-# Add Train directory to sys.path
+# Add Train directory to sys.path if available
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 TRAIN_DIR = os.path.join(BASE_DIR, 'Train')
-if TRAIN_DIR not in sys.path:
+if os.path.exists(TRAIN_DIR) and TRAIN_DIR not in sys.path:
     sys.path.insert(0, TRAIN_DIR)
 
 os.environ['USE_TF'] = '0'
@@ -29,9 +41,19 @@ app.add_middleware(
 )
 
 # Load precomputed demo package
-DATA_PATH = os.path.join(os.path.dirname(__file__), 'data', 'demo_data.json')
-if not os.path.exists(DATA_PATH):
-    raise RuntimeError(f"Missing demo data package at {DATA_PATH}")
+data_candidates = [
+    os.path.join(os.path.dirname(__file__), 'data', 'demo_data.json'),
+    os.path.join(BASE_DIR, 'demo_app', 'data', 'demo_data.json'),
+    os.path.join(BASE_DIR, 'data', 'demo_data.json')
+]
+DATA_PATH = None
+for p in data_candidates:
+    if os.path.exists(p):
+        DATA_PATH = p
+        break
+
+if not DATA_PATH or not os.path.exists(DATA_PATH):
+    raise RuntimeError("Missing demo data package demo_data.json")
 
 with open(DATA_PATH, 'r', encoding='utf-8') as f:
     DEMO_DATA = json.load(f)
@@ -42,7 +64,7 @@ DEVICE = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 
 def load_ai_model():
     global MODEL
-    if MODEL is not None:
+    if MODEL is not None or torch is None:
         return MODEL
     try:
         from models import SOFTS
@@ -134,14 +156,14 @@ async def simulate_custom_rain(req: SimulationRequest):
     }
     mult = rain_multipliers.get(req.rain_scenario, 1.0)
     base_scen = DEMO_DATA["scenarios"].get(req.base_scenario, DEMO_DATA["scenarios"]["yagi_2024"])
-
+    
     # Adjust weather & forecasts dynamically
     sim_weather = []
     for w in base_scen["weather"]:
         sim_w = dict(w)
         sim_w["rain_mm"] = round(w["rain_mm"] * mult, 1)
         sim_weather.append(sim_w)
-
+    
     sim_streets = {}
     for s_id, s_data in base_scen["streets"].items():
         # Non-linear flood response curve
@@ -157,7 +179,7 @@ async def simulate_custom_rain(req: SimulationRequest):
         else:
             risk = "THẤP"
             risk_class = "success"
-
+        
         sim_streets[s_id] = {
             "max_pred_cm": new_max,
             "max_true_cm": s_data["max_true_cm"],
@@ -167,7 +189,7 @@ async def simulate_custom_rain(req: SimulationRequest):
             "hourly_pred_cm": new_pred,
             "hourly_true_cm": s_data["hourly_true_cm"]
         }
-
+    
     return {
         "scenario_name": f"Mô phỏng mưa {req.rain_scenario.upper()} (hệ số x{mult})",
         "total_rain_24h": round(sum(w["rain_mm"] for w in sim_weather), 1),
@@ -182,10 +204,16 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_home():
-    html_file = os.path.join(STATIC_DIR, 'index.html')
-    if os.path.exists(html_file):
-        with open(html_file, 'r', encoding='utf-8') as f:
-            return f.read()
+    possible_paths = [
+        os.path.join(STATIC_DIR, 'index.html'),
+        os.path.join(os.path.dirname(__file__), 'static', 'index.html'),
+        os.path.join(BASE_DIR, 'hanoi_flood_watch_demo.html'),
+        os.path.join(BASE_DIR, 'index.html')
+    ]
+    for p in possible_paths:
+        if os.path.exists(p):
+            with open(p, 'r', encoding='utf-8') as f:
+                return f.read()
     return "<h1>Hanoi Flood Watch server running! Static UI not found.</h1>"
 
 if __name__ == "__main__":

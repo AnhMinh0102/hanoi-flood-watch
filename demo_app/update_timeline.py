@@ -174,7 +174,7 @@ js_render_snippet = """
 
       // Sample 8 major timesteps across 24h (+1h, +3h, +6h, +9h, +12h, +15h, +18h, +21h, +24h) like Slide 3 (23h, 02h, 05h, 08h, 11h, 14h, 17h, 20h)
       const stepIndices = [0, 2, 5, 8, 11, 14, 17, 20]; // 8 steps
-
+      
       // Row 1: Label + Hours
       const labelHour = document.createElement('div');
       labelHour.className = 'grid-row-label';

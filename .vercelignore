@@ -1,0 +1,14 @@
+# Vercel Ignore file - speeds up build and avoids 250MB limit
+*.csv
+*.xlsx
+*.pptx
+*.pdf
+*.ipynb
+*.png
+*.zip
+Train/
+checkpoints/
+results/
+__pycache__/
+*.pyc
+.git/
